@@ -174,7 +174,6 @@ public class BinaryTree<T> where T : IComparable
         var list = LevelOrderNonRecursiveTraversal(Root);
         return list[list.Count - 1];
     }
-
     public int NumberOFleafs(Node<T> root)
     {
         
@@ -214,13 +213,11 @@ public class BinaryTree<T> where T : IComparable
         (node.Left == null && node.Right != null))
         .ToList()
         .Count;
-
     public void PrintPaths(Node<T> root)
     {
         var path = new T[256];
         PrintPaths(root, path, 0);
     }
-
     private void PrintPaths(Node<T> root, T[] path, int pathLen)
     {
         if (root == null) return;
@@ -237,7 +234,6 @@ public class BinaryTree<T> where T : IComparable
             PrintPaths(root.Right, path, pathLen);
         }
     }
-
     private void PrintArray(T[] path, int len)
     {
         for(int i = 0; i < len; i++)
@@ -247,7 +243,5 @@ public class BinaryTree<T> where T : IComparable
 
 
     }
-
-
 }
 
