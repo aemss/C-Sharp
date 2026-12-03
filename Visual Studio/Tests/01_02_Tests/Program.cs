@@ -262,7 +262,8 @@ bool IsPalindrome(int x)
     return s == Reverse;
 }
 
-static string ToCamelCase(string str)
+// Answer 12
+string ToCamelCase(string str)
 {
     string[] kelimeler = str.Split('-', '_');
     
@@ -272,6 +273,17 @@ static string ToCamelCase(string str)
     return string.Join("", kelimeler);
 }
 
-
-
-
+// Answer 13
+string LongestCommonPrefix(string[] strs)
+{
+    for (int i = 0; i < strs[0].Length; i++)
+    {
+        char c = strs[0][i];
+        for (int j = 0; j < strs.Length; j++)
+        {
+            if (i == strs[i].Length || strs[j][i] != c)
+                return strs[0].Substring(0, i);
+        }
+    }
+    return strs[0];
+}
