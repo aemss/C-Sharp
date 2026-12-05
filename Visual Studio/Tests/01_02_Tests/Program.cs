@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 
 // Answer 1
-string AddBinary(string a, string b)
+static string AddBinary(string a, string b)
     {
         int i = a.Length - 1;
         int j = b.Length - 1;
@@ -38,7 +38,7 @@ string AddBinary(string a, string b)
     }
 
 // Answer 2 
-int MySqrt(int x)
+static int MySqrt(int x)
     {
         int left = 1;
         int right = x;
@@ -59,7 +59,7 @@ int MySqrt(int x)
     }
 
 // Answer 3 
-int ClimbStairs(int n)
+static int ClimbStairs(int n)
     {
         
         if (n <= 2) return n;
@@ -78,7 +78,7 @@ int ClimbStairs(int n)
     }
 
 // Answer 4
-string MergeAlternately(string word1, string word2)
+static string MergeAlternately(string word1, string word2)
     {
         
         StringBuilder sonuc = new StringBuilder();
@@ -100,7 +100,7 @@ string MergeAlternately(string word1, string word2)
     }
 
 // Answer 5 
-string GcdOfStrings(string str1, string str2)
+static string GcdOfStrings(string str1, string str2)
     {
         int ebobuzunlugu = 0;
         if (str1 + str2 != str2 + str1)
@@ -115,7 +115,7 @@ string GcdOfStrings(string str1, string str2)
 
 
     }
-int Ebob(int a,int b)
+static int Ebob(int a,int b)
     {
         while(b != 0)
         {
@@ -128,7 +128,7 @@ int Ebob(int a,int b)
 
 // Answer 6
 
-IList<bool> KidsWithCandies(int[] candies, int extraCandies)
+static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
     {
         int a = candies.Max();
 
@@ -147,7 +147,7 @@ IList<bool> KidsWithCandies(int[] candies, int extraCandies)
 
 // Answer 7
 
-bool CanPlaceFlowers(int[] flowerbed, int n)
+static bool CanPlaceFlowers(int[] flowerbed, int n)
     {
         for (int i = 0; i < flowerbed.Length; i++)
         {
@@ -164,7 +164,7 @@ bool CanPlaceFlowers(int[] flowerbed, int n)
     }
 
 // Answer 8
-string ReverseVowels(string s)
+static string ReverseVowels(string s)
     {
         int left = 0;
         int right = s.Length - 1;
@@ -198,7 +198,7 @@ string ReverseVowels(string s)
     }
 
 // Answer 9
-int[] TwoSum(int[] nums, int target)
+static int[] TwoSum(int[] nums, int target)
     {
         for (int i = 0; i < nums.Length; i++) 
         {
@@ -213,7 +213,7 @@ int[] TwoSum(int[] nums, int target)
 
 // Answer 10
 
-bool CheckRecord(string s)
+static bool CheckRecord(string s)
     {
         char Absent = 'A';
         char Late = 'L';
@@ -243,7 +243,7 @@ bool CheckRecord(string s)
         }
         return true;
     }
-bool CheckRecord2(string s)
+static bool CheckRecord2(string s)
     {
         if (s.Count(c => c == 'A') >= 2  || s.Contains("LLL"))
             return false;
@@ -251,7 +251,7 @@ bool CheckRecord2(string s)
     }
 
 // Answer 11
-bool IsPalindrome(int x)
+static bool IsPalindrome(int x)
 {
     if (x < 0) return false;
 
@@ -263,7 +263,7 @@ bool IsPalindrome(int x)
 }
 
 // Answer 12
-string ToCamelCase(string str)
+static string ToCamelCase(string str)
 {
     string[] kelimeler = str.Split('-', '_');
     
@@ -274,7 +274,7 @@ string ToCamelCase(string str)
 }
 
 // Answer 13
-string LongestCommonPrefix(string[] strs)
+static string LongestCommonPrefix(string[] strs)
 {
     for (int i = 0; i < strs[0].Length; i++)
     {
@@ -288,3 +288,9 @@ string LongestCommonPrefix(string[] strs)
     return strs[0];
 }
 
+// Answer 14
+
+static int FirstUniqueChar(string s)
+{
+
+}
