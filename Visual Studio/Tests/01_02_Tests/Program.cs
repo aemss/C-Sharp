@@ -291,6 +291,20 @@ static string LongestCommonPrefix(string[] strs)
 // Answer 14
 
 static int FirstUniqueChar(string s)
-{
-
+{ 
+    bool tekilMi = true;
+    for (int i = 0; i < s.Length; i++)
+    {
+        for (int j = 0; j < s.Length; j++)
+        {
+            if (i != j && s[i] == s[j])
+            {
+                tekilMi = false;
+                break;
+            }
+            if (tekilMi) return i;
+        }
+    }
+    return -1;       
 }
+
