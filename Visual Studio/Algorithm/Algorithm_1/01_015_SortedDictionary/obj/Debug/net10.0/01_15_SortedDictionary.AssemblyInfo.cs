@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("01_15_SortedDictionary")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b2f204e90c0223290ba0b034651d8d4c12a717c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6ddde11f97f87ae96c549b082a72081bc1a78f07")]
 [assembly: System.Reflection.AssemblyProductAttribute("01_15_SortedDictionary")]
 [assembly: System.Reflection.AssemblyTitleAttribute("01_15_SortedDictionary")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

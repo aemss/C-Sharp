@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("01_07_Hashtable2")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af2ccdc2e0914654a89f3afaa1ff0b187ed7834b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6ddde11f97f87ae96c549b082a72081bc1a78f07")]
 [assembly: System.Reflection.AssemblyProductAttribute("01_07_Hashtable2")]
 [assembly: System.Reflection.AssemblyTitleAttribute("01_07_Hashtable2")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
