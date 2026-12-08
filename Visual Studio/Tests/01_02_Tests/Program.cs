@@ -307,4 +307,3 @@ static int FirstUniqueChar(string s)
     }
     return -1;       
 }
-
