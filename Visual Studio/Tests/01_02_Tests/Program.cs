@@ -281,7 +281,7 @@ static string LongestCommonPrefix(string[] strs)
         char c = strs[0][i];
         for (int j = 0; j < strs.Length; j++)
         {
-            if (i == strs[i].Length || strs[j][i] != c)
+            if (i == strs[j].Length || strs[j][i] != c)
                 return strs[0].Substring(0, i);
         }
     }
@@ -307,3 +307,6 @@ static int FirstUniqueChar(string s)
     }
     return -1;       
 }
+
+
+
