@@ -7,6 +7,8 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 
+
+//----------------------------------------------------------------------------------
 // LeetCode 1 - Two Sum
 // https://leetcode.com/problems/two-sum/description/
 
@@ -25,6 +27,7 @@ static int[] TwoSum(int[] nums, int target)
 }
 
 
+//----------------------------------------------------------------------------------
 // LeetCode 9 - Palindrome Number
 // https://leetcode.com/problems/palindrome-number/ 
 
@@ -41,6 +44,7 @@ static bool IsPalindrome(int x)
 }
 
 
+//----------------------------------------------------------------------------------
 // LeetCode 14 - Longest Common Prefix
 // https://leetcode.com/problems/longest-common-prefix/
 
@@ -80,9 +84,10 @@ static string LongestCommonPrefix2(string[] strs)
     return strs[0];
 }
 
+
+//----------------------------------------------------------------------------------
 // LeetCode 21 - Merge Two Sorted Lists
 // https://leetcode.com/problems/merge-two-sorted-lists/
-
 
 //Answer 4 
 static ListNode MergeTwoLists(ListNode list1, ListNode list2)
@@ -120,8 +125,110 @@ static ListNode MergeTwoLists(ListNode list1, ListNode list2)
 }
 
 
+//----------------------------------------------------------------------------------
+// LeetCode 26 - Remove Duplicates from Sorted Array
+// https://leetcode.com/problems/remove-duplicates-from-sorted-array/
 
-// Answer 2
+// Answer 5 
+static int RemoveDuplicates(int[] nums)
+{
+    if (nums.Length == 0) return 0;
+    int k = 1;
+
+    for (int i = 1; i < nums.Length; i++)
+    {
+
+        if (nums[i] != nums[i - 1])
+        {
+            nums[k] = nums[i];
+            k++;
+        }
+    }
+    return k;
+}
+
+
+//----------------------------------------------------------------------------------
+// LeetCode 27 - Remove Element
+// https://leetcode.com/problems/remove-element/
+
+// Answer 6 
+
+static int RemoveElement(int[] nums, int val)
+{
+    int k = 0;
+    for (int i = 0; i < nums.Length; i++)
+    {
+        if (nums[i] != val)
+        {
+            nums[k] = nums[i];
+            k++;
+        }
+    }
+    return k;
+}
+
+
+//----------------------------------------------------------------------------------
+// LeetCode 35 - Search Insert Position
+// https://leetcode.com/problems/search-insert-position/
+
+// Answer 7 
+static int SearchInsert(int[] nums, int target)
+{
+    int left = 0;
+    int right = nums.Length - 1;
+
+    while (left <= right)
+    {
+        int mid = left + (right - left) / 2;
+
+        if (nums[mid] == target)
+        {
+            return mid;
+        }
+        else if (nums[mid] < target)
+        {
+            left = mid + 1;
+        }
+        else
+            right = mid - 1;
+    }
+    return left;
+}
+
+
+//----------------------------------------------------------------------------------
+// LeetCode 58 - Length of Last Word
+// https://leetcode.com/problems/length-of-last-word/
+
+// Answer 8
+static int LengthOfLastWord(string s)
+{
+    char ends = ' ';
+    int sayac = 0;
+    for (int i = s.Length - 1; i >= 0; i--)
+    {
+        if (s[i] != ends)
+        {
+            sayac++;
+        }
+        else if (s[i] == ends && sayac > 0)
+        {
+            break;
+        }
+
+    }
+
+    return sayac;
+}
+
+
+//----------------------------------------------------------------------------------
+// LeetCode 66 - Plus One
+// https://leetcode.com/problems/plus-one/
+
+// Answer 9
 static string AddBinary(string a, string b)
     {
         int i = a.Length - 1;
@@ -153,7 +260,12 @@ static string AddBinary(string a, string b)
         return new string(charArray);
     }
 
-// Answer 3 
+
+//----------------------------------------------------------------------------------
+// LeetCode 69 - Sqrt(x)
+// https://leetcode.com/problems/sqrtx/
+
+// Answer 10
 static int MySqrt(int x)
     {
         int left = 1;
@@ -174,7 +286,12 @@ static int MySqrt(int x)
         return right;   
     }
 
-// Answer 4   
+
+//----------------------------------------------------------------------------------
+// LeetCode 70 - Climbing Stairs
+// https://leetcode.com/problems/climbing-stairs/
+
+// Answer 11
 static int ClimbStairs(int n)
     {
         
@@ -193,7 +310,13 @@ static int ClimbStairs(int n)
         return onceki1;
     }
 
-// Answer 5
+
+//----------------------------------------------------------------------------------
+// leetCode 76 - Minimum Window Substring
+// https://leetcode.com/problems/minimum-window-substring/
+
+// Answer 12
+
 static string MergeAlternately(string word1, string word2)
     {
         
@@ -215,7 +338,171 @@ static string MergeAlternately(string word1, string word2)
         return sonuc.ToString();
     }
 
-// Answer 6 
+
+//----------------------------------------------------------------------------------
+// LeetCode 189 - Rotate Array
+// https://leetcode.com/problems/rotate-array/
+
+
+// Answer 13
+static int[] PlusOne(int[] digits)
+{
+    for (int i = digits.Length - 1; i >= 0; i--)
+    {
+        if (digits[i] < 9)
+        {
+            digits[i]++;
+            return digits;
+        }
+        else if (digits[i] == 9)
+        {
+            digits[i] = 0;
+
+        }
+    }
+    int[] newDigit = new int[digits.Length + 1];
+    newDigit[0] = 1;
+
+    return newDigit;
+}
+
+
+//----------------------------------------------------------------------------------
+// LeetCode 345 - Reverse Vowels of a String
+// https://leetcode.com/problems/reverse-vowels-of-a-string/
+
+// Answer 14
+static string ReverseVowels(string s)
+{
+    int left = 0;
+    int right = s.Length - 1;
+
+    HashSet<char> vowels = new HashSet<char>
+        { 'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U' };
+    char[] chars = s.ToCharArray();
+
+    while (left < right)
+    {
+        if (!vowels.Contains(chars[left]))
+            left++;
+
+
+
+        else if (!vowels.Contains(chars[right]))
+            right--;
+
+        else
+        {
+            char temp = chars[left];
+            chars[left] = chars[right];
+            chars[right] = temp;
+
+            left++;
+            right--;
+        }
+    }
+
+    return new string(chars);
+}
+
+
+//----------------------------------------------------------------------------------
+// LeetCode 387 - First Unique Character in a String
+// https://leetcode.com/problems/first-unique-character-in-a-string/
+
+// Answer 15
+
+static int FirstUniqueChar(string s)
+{
+    bool tekilMi = true;
+    for (int i = 0; i < s.Length; i++)
+    {
+        for (int j = 0; j < s.Length; j++)
+        {
+            if (i != j && s[i] == s[j])
+            {
+                tekilMi = false;
+                break;
+            }
+            if (tekilMi) return i;
+        }
+    }
+    return -1;
+}
+
+
+//----------------------------------------------------------------------------------
+// LeetCode 551 - Student Attendance Record I
+// https://leetcode.com/problems/student-attendance-record-i/
+
+// Answer 16
+
+static bool CheckRecord(string s)
+{
+    char Absent = 'A';
+    char Late = 'L';
+    char Present = 'P';
+
+    int absentCount = 0;
+    int lateStreak = 0;
+
+
+    for (int i = 0; i < s.Length; i++)
+    {
+        if (s[i] == 'A')
+        {
+            absentCount++;
+            if (absentCount >= 2)
+                return false;
+        }
+        if (s[i] == 'L')
+        {
+            lateStreak++;
+            if (lateStreak >= 3)
+                return false;
+
+        }
+        else
+            lateStreak = 0;
+    }
+    return true;
+}
+static bool CheckRecord2(string s)
+{
+    if (s.Count(c => c == 'A') >= 2 || s.Contains("LLL"))
+        return false;
+    return true;
+}
+
+//----------------------------------------------------------
+
+// LeetCode 605 - Can Place Flowers
+// https://leetcode.com/problems/can-place-flowers/
+
+// Answer 17
+
+static bool CanPlaceFlowers(int[] flowerbed, int n)
+{
+    for (int i = 0; i < flowerbed.Length; i++)
+    {
+
+        if (flowerbed[i] == 0 && (i == 0 || flowerbed[i - 1] == 0) && (i == flowerbed.Length - 1 || flowerbed[i + 1] == 0))
+        {
+            flowerbed[i] = 1;
+            n--;
+        }
+        if (n <= 0) return true;
+    }
+    return n <= 0;
+
+}
+
+
+//----------------------------------------------------------------------------------
+// LeetCode 1071 - Greatest Common Divisor of Strings
+// https://leetcode.com/problems/greatest-common-divisor-of-strings/
+
+// Answer 18
 static string GcdOfStrings(string str1, string str2)
     {
         int ebobuzunlugu = 0;
@@ -242,8 +529,12 @@ static int Ebob(int a,int b)
         return a;
     }
 
-// Answer 7
 
+//----------------------------------------------------------------------------------
+// LeetCode 1431 - Kids With the Greatest Number of Candies
+// https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/
+
+// Answer 19
 static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
     {
         int a = candies.Max();
@@ -261,99 +552,27 @@ static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
         return sonucListesi;
     }
 
-// Answer 8
 
-static bool CanPlaceFlowers(int[] flowerbed, int n)
-    {
-        for (int i = 0; i < flowerbed.Length; i++)
-        {
+//----------------------------------------------------------------------------------
+// LeetCode 1556 - Thousand Separator
+// https://leetcode.com/problems/thousand-separator/
 
-            if (flowerbed[i] == 0 && (i == 0 || flowerbed[i - 1] == 0) && (i == flowerbed.Length - 1 || flowerbed[i + 1] == 0))
-            {
-                flowerbed[i] = 1;
-                n--;
-            }
-            if (n <= 0) return true;
-        }
-        return n <= 0;
+// Answer 20
 
-    }
+//----------------------------------------------------------------------------------
+// LeetCode 1684 - Count the Number of Consistent Strings
+// https://leetcode.com/problems/count-the-number-of-consistent-strings/
 
-// Answer 9
-static string ReverseVowels(string s)
-    {
-        int left = 0;
-        int right = s.Length - 1;
+// Answer 21
 
-        HashSet<char> vowels = new HashSet<char> 
-        { 'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U' };
-        char[] chars = s.ToCharArray();
+//----------------------------------------------------------------------------------
+// LeetCode 1688 - Count of Matches in Tournament
+// https://leetcode.com/problems/count-of-matches-in-tournament/
 
-        while (left<right)
-        {
-            if (!vowels.Contains(chars[left]))
-                left++;
-            
-            
-                
-            else if (!vowels.Contains(chars[right]))
-                right--;
-
-            else
-            {
-                char temp = chars[left];
-                chars[left] = chars[right];
-                chars[right] = temp;
-
-                left++;
-                right--;
-            }
-        }
-
-        return new string(chars);
-    }
-
-
-// Answer 11
-
-static bool CheckRecord(string s)
-    {
-        char Absent = 'A';
-        char Late = 'L';
-        char Present = 'P';
-
-        int absentCount = 0;
-        int lateStreak = 0;
-
-
-        for (int i = 0; i < s.Length; i++)
-        {
-            if (s[i] == 'A')
-            {
-                absentCount++;
-                if (absentCount >= 2)
-                    return false;
-            }
-            if (s[i] == 'L')
-            {
-                lateStreak++;
-                if (lateStreak >= 3)
-                    return false;
-
-            }
-            else
-                lateStreak = 0;
-        }
-        return true;
-    }
-static bool CheckRecord2(string s)
-    {
-        if (s.Count(c => c == 'A') >= 2  || s.Contains("LLL"))
-            return false;
-       return true; 
-    }
-
-// Answer 12
+//----------------------------------------------------------------------------------
+// LeetCode 2000 - Reverse Prefix of Word
+// https://leetcode.com/problems/reverse-prefix-of-word/
+// Answer 22
 static string ToCamelCase(string str)
 {
     string[] kelimeler = str.Split('-', '_');
@@ -362,90 +581,6 @@ static string ToCamelCase(string str)
         kelimeler[i] = char.ToUpper(kelimeler[i][0]) + kelimeler[i].Substring(1);
 
     return string.Join("", kelimeler);
-}
-
-
-// Answer 14
-
-static int FirstUniqueChar(string s)
-{ 
-    bool tekilMi = true;
-    for (int i = 0; i < s.Length; i++)
-    {
-        for (int j = 0; j < s.Length; j++)
-        {
-            if (i != j && s[i] == s[j])
-            {
-                tekilMi = false;
-                break;
-            }
-            if (tekilMi) return i;
-        }
-    }
-    return -1;       
-}
-
-
-// Answer 15
-
-static int LengthOfLastWord(string s)
-{
-    char ends = ' ';
-    int sayac = 0;
-    for (int i = s.Length - 1; i >= 0; i--)
-    {
-        if (s[i] != ends)
-        {
-            sayac++;
-        }
-        else if (s[i] == ends && sayac > 0)
-        {
-            break;
-        }
-
-    }
-
-    return sayac;
-}
-
-
-// Answer 16
-
-static int[] PlusOne(int[] digits)
-{
-    for (int i = digits.Length - 1; i >= 0; i--)
-    {
-        if (digits[i] < 9)
-        {
-            digits[i]++;
-            return digits;
-        }
-        else if (digits[i] == 9)
-        {
-            digits[i] = 0;
-
-        }
-    }
-    int[] newDigit = new int[digits.Length + 1];
-    newDigit[0] = 1;
-
-    return newDigit;
-}
-
-// Answer 17 
-
-static int RemoveElement(int[] nums, int val)
-{
-    int k = 0;
-    for (int i = 0; i < nums.Length; i++)
-    {
-        if (nums[i] != val)
-        {
-            nums[k] = nums[i];
-            k++;
-        }
-    }
-    return k;
 }
 
 

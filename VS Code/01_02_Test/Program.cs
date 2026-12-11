@@ -23,7 +23,7 @@ public class Solution1 {
 
 
 public class Solution2 {
-    public int SearchInsert(int[] nums, int target) 
+    static int SearchInsert(int[] nums, int target) 
     {
         int left = 0;
         int right = nums.Length - 1;
