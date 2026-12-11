@@ -58,7 +58,7 @@ static int MySqrt(int x)
         return right;   
     }
 
-// Answer 3 
+// Answer 3   
 static int ClimbStairs(int n)
     {
         
