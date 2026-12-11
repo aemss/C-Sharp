@@ -118,9 +118,6 @@ static ListNode MergeTwoLists(ListNode list1, ListNode list2)
     {
         current.next = list2;
     }
-
-
-
     return dummy.next;
 }
 
@@ -225,10 +222,36 @@ static int LengthOfLastWord(string s)
 
 
 //----------------------------------------------------------------------------------
-// LeetCode 66 - Plus One
+// Leetcode 66 - Plus One
 // https://leetcode.com/problems/plus-one/
 
-// Answer 9
+// Answer 9 
+static int[] PlusOne(int[] digits)
+{
+    for (int i = digits.Length - 1; i >= 0; i--)
+    {
+        if (digits[i] < 9)
+        {
+            digits[i]++;
+            return digits;
+        }
+        else if (digits[i] == 9)
+        {
+            digits[i] = 0;
+
+        }
+    }
+    int[] newDigit = new int[digits.Length + 1];
+    newDigit[0] = 1;
+
+    return newDigit;
+}
+
+//----------------------------------------------------------------------------------
+// LeetCode 67 - Add Binary
+// https://leetcode.com/problems/add-binary/
+
+// Answer 10
 static string AddBinary(string a, string b)
     {
         int i = a.Length - 1;
@@ -260,12 +283,11 @@ static string AddBinary(string a, string b)
         return new string(charArray);
     }
 
-
 //----------------------------------------------------------------------------------
 // LeetCode 69 - Sqrt(x)
 // https://leetcode.com/problems/sqrtx/
 
-// Answer 10
+// Answer 11
 static int MySqrt(int x)
     {
         int left = 1;
@@ -291,7 +313,7 @@ static int MySqrt(int x)
 // LeetCode 70 - Climbing Stairs
 // https://leetcode.com/problems/climbing-stairs/
 
-// Answer 11
+// Answer 12
 static int ClimbStairs(int n)
     {
         
@@ -315,7 +337,7 @@ static int ClimbStairs(int n)
 // leetCode 76 - Minimum Window Substring
 // https://leetcode.com/problems/minimum-window-substring/
 
-// Answer 12
+// Answer 13
 
 static string MergeAlternately(string word1, string word2)
     {
@@ -337,34 +359,6 @@ static string MergeAlternately(string word1, string word2)
 
         return sonuc.ToString();
     }
-
-
-//----------------------------------------------------------------------------------
-// LeetCode 189 - Rotate Array
-// https://leetcode.com/problems/rotate-array/
-
-
-// Answer 13
-static int[] PlusOne(int[] digits)
-{
-    for (int i = digits.Length - 1; i >= 0; i--)
-    {
-        if (digits[i] < 9)
-        {
-            digits[i]++;
-            return digits;
-        }
-        else if (digits[i] == 9)
-        {
-            digits[i] = 0;
-
-        }
-    }
-    int[] newDigit = new int[digits.Length + 1];
-    newDigit[0] = 1;
-
-    return newDigit;
-}
 
 
 //----------------------------------------------------------------------------------
@@ -474,7 +468,7 @@ static bool CheckRecord2(string s)
     return true;
 }
 
-//----------------------------------------------------------
+//----------------------------------------------------------------------------------
 
 // LeetCode 605 - Can Place Flowers
 // https://leetcode.com/problems/can-place-flowers/
@@ -495,6 +489,40 @@ static bool CanPlaceFlowers(int[] flowerbed, int n)
     }
     return n <= 0;
 
+}
+
+//----------------------------------------------------------------------------------
+// LeetCode 1021 - Remove Outermost Parentheses
+// https://leetcode.com/problems/remove-outermost-parentheses/
+
+// Answer 18
+static string RemoveOuterParentheses(string s)
+{
+    StringBuilder sonuc = new StringBuilder();
+    int opened = 0;
+
+    foreach (char c in s)
+    {
+        if (c == '(')
+        {
+            if (opened > 0)
+            {
+                sonuc.Append(c);
+            }
+            opened++;
+        }
+        else if (c == ')')
+        {
+            opened--;
+
+            if (opened > 0)
+            {
+                sonuc.Append(c);
+            }
+
+        }
+    }
+    return sonuc.ToString();
 }
 
 
@@ -570,19 +598,16 @@ static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
 // https://leetcode.com/problems/count-of-matches-in-tournament/
 
 //----------------------------------------------------------------------------------
-// LeetCode 2000 - Reverse Prefix of Word
-// https://leetcode.com/problems/reverse-prefix-of-word/
-// Answer 22
-static string ToCamelCase(string str)
+
+
+// Classes
+public class ListNode
 {
-    string[] kelimeler = str.Split('-', '_');
-    
-    for (int i = 1; i < kelimeler.Length; i++) 
-        kelimeler[i] = char.ToUpper(kelimeler[i][0]) + kelimeler[i].Substring(1);
-
-    return string.Join("", kelimeler);
+    public int val;
+    public ListNode next;
+    public ListNode(int val = 0, ListNode next = null)
+    {
+        this.val = val;
+        this.next = next;
+    }
 }
-
-
-
-

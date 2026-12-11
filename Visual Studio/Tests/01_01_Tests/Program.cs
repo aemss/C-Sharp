@@ -1,65 +1,16 @@
 ﻿
+// Codewars - 6 kyu - Convert string to camel case
+// https://www.codewars.com/kata/517abf86da9663f1d2000003
 
 // Answer 1
-
-static int LengthOfLastWord(string s)
-    {
-        char ends = ' ';
-        int sayac = 0;
-        for (int i = s.Length - 1; i >= 0; i--)
-        {
-            if (s[i] != ends)
-            {
-                sayac++;
-            }
-            else if (s[i] == ends && sayac > 0)
-            {
-                break;
-            }
-
-        }
-
-        return sayac;
-    }
-
-
-// Answer 2
-
-static int[] PlusOne(int[] digits)
+static string ToCamelCase(string str)
 {
-    for (int i = digits.Length - 1; i >= 0; i--)
-    {
-        if (digits[i] < 9)
-        {
-            digits[i]++;
-            return digits;
-        }
-        else if (digits[i] == 9)
-        {
-            digits[i] = 0;
+    string[] kelimeler = str.Split('-', '_');
 
-        }
-    }
-    int[] newDigit = new int[digits.Length + 1];
-    newDigit[0] = 1;
+    for (int i = 1; i < kelimeler.Length; i++)
+        kelimeler[i] = char.ToUpper(kelimeler[i][0]) + kelimeler[i].Substring(1);
 
-    return newDigit;
-}
-
-// Answer 3 
-
-static int RemoveElement(int[] nums, int val)
-{
-    int k = 0;
-    for(int i = 0; i < nums.Length; i++)
-    {
-        if (nums[i] != val)
-        {
-            nums[k] = nums[i];
-            k++;
-        }
-    }
-    return k;
+    return string.Join("", kelimeler);
 }
 
 
