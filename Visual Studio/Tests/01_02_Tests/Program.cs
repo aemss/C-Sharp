@@ -4,8 +4,124 @@ using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Collections;
+using System.Collections.Generic;
+
+// LeetCode 1 - Two Sum
+// https://leetcode.com/problems/two-sum/description/
 
 // Answer 1
+static int[] TwoSum(int[] nums, int target)
+{
+    for (int i = 0; i < nums.Length; i++)
+    {
+        for (int j = i + 1; j < nums.Length; j++)
+        {
+            if (nums[i] + nums[j] == target)
+                return new int[] { i, j };
+        }
+    }
+    return new int[] { };
+}
+
+
+// LeetCode 9 - Palindrome Number
+// https://leetcode.com/problems/palindrome-number/ 
+
+// Answer 2
+static bool IsPalindrome(int x)
+{
+    if (x < 0) return false;
+
+    string s = x.ToString();
+
+    string Reverse = new string(s.Reverse().ToArray());
+
+    return s == Reverse;
+}
+
+
+// LeetCode 14 - Longest Common Prefix
+// https://leetcode.com/problems/longest-common-prefix/
+
+// Answer 3
+static string LongestCommonPrefix(string[] strs)
+{
+    if (strs == null || strs.Length == 0)
+        return "";
+
+    string prefix = strs[0];
+
+    for (int i = 1; i < strs.Length; i++)
+    {
+        while (strs[i].IndexOf(prefix) != 0)
+        {
+            prefix = prefix.Substring(0, prefix.Length - 1);
+
+            if (prefix == "")
+                return "";
+        }
+    }
+
+    return prefix;
+
+}
+static string LongestCommonPrefix2(string[] strs)
+{
+    for (int i = 0; i < strs[0].Length; i++)
+    {
+        char c = strs[0][i];
+        for (int j = 0; j < strs.Length; j++)
+        {
+            if (i == strs[j].Length || strs[j][i] != c)
+                return strs[0].Substring(0, i);
+        }
+    }
+    return strs[0];
+}
+
+// LeetCode 21 - Merge Two Sorted Lists
+// https://leetcode.com/problems/merge-two-sorted-lists/
+
+
+//Answer 4 
+static ListNode MergeTwoLists(ListNode list1, ListNode list2)
+{
+    ListNode dummy = new ListNode(0);
+    ListNode current = dummy;
+
+    // İki liste de bitene kadar (null olana kadar) döngüyü çalıştırır.
+    while (list1 != null && list2 != null)
+    {
+        if (list1.val <= list2.val)
+        {
+            current.next = list1;
+            list1 = list1.next;
+        }
+        else
+        {
+            current.next = list2;
+            list2 = list2.next;
+        }
+        current = current.next;
+    }
+    if (list1 != null)
+    {
+        current.next = list1;
+    }
+    else if (list2 != null)
+    {
+        current.next = list2;
+    }
+
+
+
+    return dummy.next;
+}
+
+
+
+// Answer 2
 static string AddBinary(string a, string b)
     {
         int i = a.Length - 1;
@@ -37,7 +153,7 @@ static string AddBinary(string a, string b)
         return new string(charArray);
     }
 
-// Answer 2 
+// Answer 3 
 static int MySqrt(int x)
     {
         int left = 1;
@@ -58,7 +174,7 @@ static int MySqrt(int x)
         return right;   
     }
 
-// Answer 3   
+// Answer 4   
 static int ClimbStairs(int n)
     {
         
@@ -77,7 +193,7 @@ static int ClimbStairs(int n)
         return onceki1;
     }
 
-// Answer 4
+// Answer 5
 static string MergeAlternately(string word1, string word2)
     {
         
@@ -99,7 +215,7 @@ static string MergeAlternately(string word1, string word2)
         return sonuc.ToString();
     }
 
-// Answer 5 
+// Answer 6 
 static string GcdOfStrings(string str1, string str2)
     {
         int ebobuzunlugu = 0;
@@ -126,7 +242,7 @@ static int Ebob(int a,int b)
         return a;
     }
 
-// Answer 6
+// Answer 7
 
 static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
     {
@@ -145,7 +261,7 @@ static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
         return sonucListesi;
     }
 
-// Answer 7
+// Answer 8
 
 static bool CanPlaceFlowers(int[] flowerbed, int n)
     {
@@ -163,7 +279,7 @@ static bool CanPlaceFlowers(int[] flowerbed, int n)
 
     }
 
-// Answer 8
+// Answer 9
 static string ReverseVowels(string s)
     {
         int left = 0;
@@ -197,21 +313,8 @@ static string ReverseVowels(string s)
         return new string(chars);
     }
 
-// Answer 9
-static int[] TwoSum(int[] nums, int target)
-    {
-        for (int i = 0; i < nums.Length; i++) 
-        {
-            for (int j = i+1; j < nums.Length; j++)
-            {
-                if (nums[i] + nums[j] == target)
-                    return new int[] { i, j };
-            }
-        }
-        return new int[] { } ;
-    }
 
-// Answer 10
+// Answer 11
 
 static bool CheckRecord(string s)
     {
@@ -250,18 +353,6 @@ static bool CheckRecord2(string s)
        return true; 
     }
 
-// Answer 11
-static bool IsPalindrome(int x)
-{
-    if (x < 0) return false;
-
-    string s = x.ToString();
-
-    string Reverse = new string(s.Reverse().ToArray());
-
-    return s == Reverse;
-}
-
 // Answer 12
 static string ToCamelCase(string str)
 {
@@ -273,20 +364,6 @@ static string ToCamelCase(string str)
     return string.Join("", kelimeler);
 }
 
-// Answer 13
-static string LongestCommonPrefix(string[] strs)
-{
-    for (int i = 0; i < strs[0].Length; i++)
-    {
-        char c = strs[0][i];
-        for (int j = 0; j < strs.Length; j++)
-        {
-            if (i == strs[j].Length || strs[j][i] != c)
-                return strs[0].Substring(0, i);
-        }
-    }
-    return strs[0];
-}
 
 // Answer 14
 
@@ -307,6 +384,70 @@ static int FirstUniqueChar(string s)
     }
     return -1;       
 }
+
+
+// Answer 15
+
+static int LengthOfLastWord(string s)
+{
+    char ends = ' ';
+    int sayac = 0;
+    for (int i = s.Length - 1; i >= 0; i--)
+    {
+        if (s[i] != ends)
+        {
+            sayac++;
+        }
+        else if (s[i] == ends && sayac > 0)
+        {
+            break;
+        }
+
+    }
+
+    return sayac;
+}
+
+
+// Answer 16
+
+static int[] PlusOne(int[] digits)
+{
+    for (int i = digits.Length - 1; i >= 0; i--)
+    {
+        if (digits[i] < 9)
+        {
+            digits[i]++;
+            return digits;
+        }
+        else if (digits[i] == 9)
+        {
+            digits[i] = 0;
+
+        }
+    }
+    int[] newDigit = new int[digits.Length + 1];
+    newDigit[0] = 1;
+
+    return newDigit;
+}
+
+// Answer 17 
+
+static int RemoveElement(int[] nums, int val)
+{
+    int k = 0;
+    for (int i = 0; i < nums.Length; i++)
+    {
+        if (nums[i] != val)
+        {
+            nums[k] = nums[i];
+            k++;
+        }
+    }
+    return k;
+}
+
 
 
 
