@@ -530,7 +530,7 @@ static string RemoveOuterParentheses(string s)
 // LeetCode 1071 - Greatest Common Divisor of Strings
 // https://leetcode.com/problems/greatest-common-divisor-of-strings/
 
-// Answer 18
+// Answer 19
 static string GcdOfStrings(string str1, string str2)
     {
         int ebobuzunlugu = 0;
@@ -562,7 +562,7 @@ static int Ebob(int a,int b)
 // LeetCode 1431 - Kids With the Greatest Number of Candies
 // https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/
 
-// Answer 19
+// Answer 20
 static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
     {
         int a = candies.Max();
@@ -585,13 +585,32 @@ static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
 // LeetCode 1556 - Thousand Separator
 // https://leetcode.com/problems/thousand-separator/
 
-// Answer 20
+// Answer 21
+
+static string ThousandSeparator(int n)
+{
+    List<char> result = new List<char>();
+    String s = n.ToString();
+    int count = 0;
+    for (int i = s.Length - 1; i >= 0; i--)
+    {
+        result.Add(s[i]);
+        count++;
+        if (count == 3 && i != 0)
+        {
+            result.Add('.');
+            count = 0;
+        }
+    }
+    result.Reverse();
+    return new string(result.ToArray());
+}
 
 //----------------------------------------------------------------------------------
 // LeetCode 1684 - Count the Number of Consistent Strings
 // https://leetcode.com/problems/count-the-number-of-consistent-strings/
 
-// Answer 21
+// Answer 22
 
 //----------------------------------------------------------------------------------
 // LeetCode 1688 - Count of Matches in Tournament
