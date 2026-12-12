@@ -606,11 +606,37 @@ static string ThousandSeparator(int n)
     return new string(result.ToArray());
 }
 
+
 //----------------------------------------------------------------------------------
 // LeetCode 1684 - Count the Number of Consistent Strings
 // https://leetcode.com/problems/count-the-number-of-consistent-strings/
 
 // Answer 22
+
+// word'un her bir harfi allowed'da bulunmalı.
+// bir sayaca kurup kural her işlediğinde onu 1 artıralım.
+// word'un her bir harfi allowed'da bulunmuyorsa sayacı artırmayalım.
+// allowed'da bulunmayan harf varsa o word'u saymayalım.
+static int CountConsistentStrings(string allowed, string[] words)
+{
+    int count = 0;
+    for (int i = 0; i < words.Length; i++)
+    {
+        bool isConsistent = true;
+        for (int j = 0; j < words[i].Length; j++)
+        {
+            if (allowed.Contains(words[i][j]) == false)
+            {
+                isConsistent = false;
+                break;
+            }
+        }
+        if (isConsistent)
+        count++;
+    }
+    return count;
+}
+
 
 //----------------------------------------------------------------------------------
 // LeetCode 1688 - Count of Matches in Tournament
