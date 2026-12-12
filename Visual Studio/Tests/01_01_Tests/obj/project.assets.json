@@ -14,9 +14,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_01_Tests\\01_01_Tests.csproj",
-      "projectName": "01_01_Tests",
-      "projectPath": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_01_Tests\\01_01_Tests.csproj",
+      "projectUniqueName": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_01_Tests\\01_01_Codewars.csproj",
+      "projectName": "01_01_Codewars",
+      "projectPath": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_01_Tests\\01_01_Codewars.csproj",
       "packagesPath": "C:\\Users\\enes7\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_01_Tests\\obj\\",
       "projectStyle": "PackageReference",

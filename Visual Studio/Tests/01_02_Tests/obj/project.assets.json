@@ -14,9 +14,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_02_Tests\\01_02_Tests.csproj",
-      "projectName": "01_02_Tests",
-      "projectPath": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_02_Tests\\01_02_Tests.csproj",
+      "projectUniqueName": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_02_Tests\\01_02_LeetCode.csproj",
+      "projectName": "01_02_LeetCode",
+      "projectPath": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_02_Tests\\01_02_LeetCode.csproj",
       "packagesPath": "C:\\Users\\enes7\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\enes7\\Desktop\\C#\\Visual Studio\\Tests\\01_02_Tests\\obj\\",
       "projectStyle": "PackageReference",
