@@ -613,10 +613,6 @@ static string ThousandSeparator(int n)
 
 // Answer 22
 
-// word'un her bir harfi allowed'da bulunmalı.
-// bir sayaca kurup kural her işlediğinde onu 1 artıralım.
-// word'un her bir harfi allowed'da bulunmuyorsa sayacı artırmayalım.
-// allowed'da bulunmayan harf varsa o word'u saymayalım.
 static int CountConsistentStrings(string allowed, string[] words)
 {
     int count = 0;
@@ -641,6 +637,9 @@ static int CountConsistentStrings(string allowed, string[] words)
 //----------------------------------------------------------------------------------
 // LeetCode 1688 - Count of Matches in Tournament
 // https://leetcode.com/problems/count-of-matches-in-tournament/
+
+// Answer 23 
+
 
 //----------------------------------------------------------------------------------
 
