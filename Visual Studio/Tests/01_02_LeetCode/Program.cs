@@ -360,12 +360,43 @@ static string MergeAlternately(string word1, string word2)
         return sonuc.ToString();
     }
 
+//----------------------------------------------------------------------------------
+// LeetCode 88 - Merge Sorted Array
+// https://leetcode.com/problems/merge-sorted-array/
+
+// 
+
+// Answer 14 
+static void Merge(int[] nums1, int m, int[] nums2, int n)
+{
+    int p1 = m - 1;
+    int p2 = n - 1;
+    int p = m + n - 1;
+
+   while(p2 >= 0)
+   {
+
+    if (p1 >= 0 &&nums1[p1] > nums2[p2])
+    {
+        nums1[p] = nums1[p1];
+        p1--;
+        p--;
+    }
+    else
+    {
+        nums1[p] = nums2[p2];
+        p2--;
+        p--;
+    }
+   }
+}
+
 
 //----------------------------------------------------------------------------------
 // LeetCode 345 - Reverse Vowels of a String
 // https://leetcode.com/problems/reverse-vowels-of-a-string/
 
-// Answer 14
+// Answer 15
 static string ReverseVowels(string s)
 {
     int left = 0;
@@ -404,7 +435,7 @@ static string ReverseVowels(string s)
 // LeetCode 387 - First Unique Character in a String
 // https://leetcode.com/problems/first-unique-character-in-a-string/
 
-// Answer 15
+// Answer 16
 
 static int FirstUniqueChar(string s)
 {
@@ -429,7 +460,7 @@ static int FirstUniqueChar(string s)
 // LeetCode 551 - Student Attendance Record I
 // https://leetcode.com/problems/student-attendance-record-i/
 
-// Answer 16
+// Answer 17
 
 static bool CheckRecord(string s)
 {
@@ -473,7 +504,7 @@ static bool CheckRecord2(string s)
 // LeetCode 605 - Can Place Flowers
 // https://leetcode.com/problems/can-place-flowers/
 
-// Answer 17
+// Answer 18
 
 static bool CanPlaceFlowers(int[] flowerbed, int n)
 {
@@ -495,7 +526,7 @@ static bool CanPlaceFlowers(int[] flowerbed, int n)
 // LeetCode 1021 - Remove Outermost Parentheses
 // https://leetcode.com/problems/remove-outermost-parentheses/
 
-// Answer 18
+// Answer 19
 static string RemoveOuterParentheses(string s)
 {
     StringBuilder sonuc = new StringBuilder();
@@ -530,7 +561,7 @@ static string RemoveOuterParentheses(string s)
 // LeetCode 1071 - Greatest Common Divisor of Strings
 // https://leetcode.com/problems/greatest-common-divisor-of-strings/
 
-// Answer 19
+// Answer 20
 static string GcdOfStrings(string str1, string str2)
     {
         int ebobuzunlugu = 0;
@@ -562,7 +593,7 @@ static int Ebob(int a,int b)
 // LeetCode 1431 - Kids With the Greatest Number of Candies
 // https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/
 
-// Answer 20
+// Answer 21
 static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
     {
         int a = candies.Max();
@@ -585,7 +616,7 @@ static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
 // LeetCode 1556 - Thousand Separator
 // https://leetcode.com/problems/thousand-separator/
 
-// Answer 21
+// Answer 22
 
 static string ThousandSeparator(int n)
 {
@@ -611,7 +642,7 @@ static string ThousandSeparator(int n)
 // LeetCode 1684 - Count the Number of Consistent Strings
 // https://leetcode.com/problems/count-the-number-of-consistent-strings/
 
-// Answer 22
+// Answer 23
 
 static int CountConsistentStrings(string allowed, string[] words)
 {
@@ -638,7 +669,7 @@ static int CountConsistentStrings(string allowed, string[] words)
 // LeetCode 1688 - Count of Matches in Tournament
 // https://leetcode.com/problems/count-of-matches-in-tournament/
 
-// Answer 23 
+// Answer 24 
 
 static int NumberOfMatches(int n) 
 {
