@@ -12,7 +12,6 @@ using System.Collections.Generic;
 // LeetCode 1 - Two Sum
 // https://leetcode.com/problems/two-sum/description/
 
-// Answer 1
 static int[] TwoSum(int[] nums, int target)
 {
     for (int i = 0; i < nums.Length; i++)
@@ -31,7 +30,6 @@ static int[] TwoSum(int[] nums, int target)
 // LeetCode 9 - Palindrome Number
 // https://leetcode.com/problems/palindrome-number/ 
 
-// Answer 2
 static bool IsPalindrome(int x)
 {
     if (x < 0) return false;
@@ -48,7 +46,6 @@ static bool IsPalindrome(int x)
 // LeetCode 14 - Longest Common Prefix
 // https://leetcode.com/problems/longest-common-prefix/
 
-// Answer 3
 static string LongestCommonPrefix(string[] strs)
 {
     if (strs == null || strs.Length == 0)
@@ -89,7 +86,6 @@ static string LongestCommonPrefix2(string[] strs)
 // LeetCode 21 - Merge Two Sorted Lists
 // https://leetcode.com/problems/merge-two-sorted-lists/
 
-//Answer 4 
 static ListNode MergeTwoLists(ListNode list1, ListNode list2)
 {
     ListNode dummy = new ListNode(0);
@@ -126,7 +122,6 @@ static ListNode MergeTwoLists(ListNode list1, ListNode list2)
 // LeetCode 26 - Remove Duplicates from Sorted Array
 // https://leetcode.com/problems/remove-duplicates-from-sorted-array/
 
-// Answer 5 
 static int RemoveDuplicates(int[] nums)
 {
     if (nums.Length == 0) return 0;
@@ -149,7 +144,6 @@ static int RemoveDuplicates(int[] nums)
 // LeetCode 27 - Remove Element
 // https://leetcode.com/problems/remove-element/
 
-// Answer 6 
 
 static int RemoveElement(int[] nums, int val)
 {
@@ -170,7 +164,6 @@ static int RemoveElement(int[] nums, int val)
 // LeetCode 35 - Search Insert Position
 // https://leetcode.com/problems/search-insert-position/
 
-// Answer 7 
 static int SearchInsert(int[] nums, int target)
 {
     int left = 0;
@@ -199,7 +192,6 @@ static int SearchInsert(int[] nums, int target)
 // LeetCode 58 - Length of Last Word
 // https://leetcode.com/problems/length-of-last-word/
 
-// Answer 8
 static int LengthOfLastWord(string s)
 {
     char ends = ' ';
@@ -225,7 +217,6 @@ static int LengthOfLastWord(string s)
 // Leetcode 66 - Plus One
 // https://leetcode.com/problems/plus-one/
 
-// Answer 9 
 static int[] PlusOne(int[] digits)
 {
     for (int i = digits.Length - 1; i >= 0; i--)
@@ -251,7 +242,6 @@ static int[] PlusOne(int[] digits)
 // LeetCode 67 - Add Binary
 // https://leetcode.com/problems/add-binary/
 
-// Answer 10
 static string AddBinary(string a, string b)
     {
         int i = a.Length - 1;
@@ -287,7 +277,6 @@ static string AddBinary(string a, string b)
 // LeetCode 69 - Sqrt(x)
 // https://leetcode.com/problems/sqrtx/
 
-// Answer 11
 static int MySqrt(int x)
     {
         int left = 1;
@@ -313,7 +302,6 @@ static int MySqrt(int x)
 // LeetCode 70 - Climbing Stairs
 // https://leetcode.com/problems/climbing-stairs/
 
-// Answer 12
 static int ClimbStairs(int n)
     {
         
@@ -337,7 +325,6 @@ static int ClimbStairs(int n)
 // leetCode 76 - Minimum Window Substring
 // https://leetcode.com/problems/minimum-window-substring/
 
-// Answer 13
 
 static string MergeAlternately(string word1, string word2)
     {
@@ -360,11 +347,12 @@ static string MergeAlternately(string word1, string word2)
         return sonuc.ToString();
     }
 
+
 //----------------------------------------------------------------------------------
 // LeetCode 88 - Merge Sorted Array
 // https://leetcode.com/problems/merge-sorted-array/
 
-// Answer 14 
+
 static void Merge(int[] nums1, int m, int[] nums2, int n)
 {
     int p1 = m - 1;
@@ -390,11 +378,50 @@ static void Merge(int[] nums1, int m, int[] nums2, int n)
 }
 
 
+// LeetCode 94 - Binary Tree Inorder Traversal
+// https://leetcode.com/problems/binary-tree-inorder-traversal/
+
+
+static IList<int> InorderTraversal(TreeNode root)
+{
+    var sonuc = new List<int>();
+    if( root != null)
+    {
+        sonuc.AddRange(InorderTraversal(root.left));
+        sonuc.Add(root.val);
+        sonuc.AddRange(InorderTraversal(root.right));
+    }
+    return sonuc;
+}
+
+static IList<int> PreorderTraversal(TreeNode root)
+{
+    var sonuc = new List<int>();
+    if (root != null)
+    {
+        sonuc.Add(root.val);
+        sonuc.AddRange(PreorderTraversal(root.left));
+        sonuc.AddRange(PreorderTraversal(root.right));
+    }
+    return sonuc;
+}
+
+static IList<int> PostorderTraversal(TreeNode root)
+{
+    var sonuc = new List<int>();
+    if(root != null)
+    {
+        sonuc.AddRange(PostorderTraversal(root.left));
+        sonuc.AddRange(PostorderTraversal(root.right));
+        sonuc.Add(root.val);
+    }
+    return sonuc;
+}
+
 //----------------------------------------------------------------------------------
 // LeetCode 345 - Reverse Vowels of a String
 // https://leetcode.com/problems/reverse-vowels-of-a-string/
 
-// Answer 15
 static string ReverseVowels(string s)
 {
     int left = 0;
@@ -433,8 +460,6 @@ static string ReverseVowels(string s)
 // LeetCode 387 - First Unique Character in a String
 // https://leetcode.com/problems/first-unique-character-in-a-string/
 
-// Answer 16
-
 static int FirstUniqueChar(string s)
 {
     bool tekilMi = true;
@@ -458,7 +483,6 @@ static int FirstUniqueChar(string s)
 // LeetCode 551 - Student Attendance Record I
 // https://leetcode.com/problems/student-attendance-record-i/
 
-// Answer 17
 
 static bool CheckRecord(string s)
 {
@@ -502,8 +526,6 @@ static bool CheckRecord2(string s)
 // LeetCode 605 - Can Place Flowers
 // https://leetcode.com/problems/can-place-flowers/
 
-// Answer 18
-
 static bool CanPlaceFlowers(int[] flowerbed, int n)
 {
     for (int i = 0; i < flowerbed.Length; i++)
@@ -524,7 +546,6 @@ static bool CanPlaceFlowers(int[] flowerbed, int n)
 // LeetCode 1021 - Remove Outermost Parentheses
 // https://leetcode.com/problems/remove-outermost-parentheses/
 
-// Answer 19
 static string RemoveOuterParentheses(string s)
 {
     StringBuilder sonuc = new StringBuilder();
@@ -559,7 +580,6 @@ static string RemoveOuterParentheses(string s)
 // LeetCode 1071 - Greatest Common Divisor of Strings
 // https://leetcode.com/problems/greatest-common-divisor-of-strings/
 
-// Answer 20
 static string GcdOfStrings(string str1, string str2)
     {
         int ebobuzunlugu = 0;
@@ -591,7 +611,6 @@ static int Ebob(int a,int b)
 // LeetCode 1431 - Kids With the Greatest Number of Candies
 // https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/
 
-// Answer 21
 static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
     {
         int a = candies.Max();
@@ -613,8 +632,6 @@ static IList<bool> KidsWithCandies(int[] candies, int extraCandies)
 //----------------------------------------------------------------------------------
 // LeetCode 1556 - Thousand Separator
 // https://leetcode.com/problems/thousand-separator/
-
-// Answer 22
 
 static string ThousandSeparator(int n)
 {
@@ -639,8 +656,6 @@ static string ThousandSeparator(int n)
 //----------------------------------------------------------------------------------
 // LeetCode 1684 - Count the Number of Consistent Strings
 // https://leetcode.com/problems/count-the-number-of-consistent-strings/
-
-// Answer 23
 
 static int CountConsistentStrings(string allowed, string[] words)
 {
@@ -667,8 +682,6 @@ static int CountConsistentStrings(string allowed, string[] words)
 // LeetCode 1688 - Count of Matches in Tournament
 // https://leetcode.com/problems/count-of-matches-in-tournament/
 
-// Answer 24 
-
 static int NumberOfMatches(int n) 
 {
     int matches = 0;
@@ -688,8 +701,8 @@ static int NumberOfMatches(int n)
     return matches;
 }
 
-
 //----------------------------------------------------------------------------------
+// 25 Answer
 
 
 // Classes
@@ -704,4 +717,16 @@ public class ListNode
     }
 }
 
+public class TreeNode
+{
+    public int val;
+    public TreeNode left;
+    public TreeNode right;
 
+    public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null)
+    {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}

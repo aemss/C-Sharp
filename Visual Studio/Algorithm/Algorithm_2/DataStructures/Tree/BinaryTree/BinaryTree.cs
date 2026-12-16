@@ -239,9 +239,6 @@ public class BinaryTree<T> where T : IComparable
         for(int i = 0; i < len; i++)
             Console.Write($"{path[i],-1} ");
         Console.WriteLine();
-        
-
-
     }
 }
 
