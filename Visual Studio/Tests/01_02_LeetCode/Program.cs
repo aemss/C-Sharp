@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 
 
 //----------------------------------------------------------------------------------
@@ -417,6 +418,32 @@ static IList<int> PostorderTraversal(TreeNode root)
     }
     return sonuc;
 }
+
+//----------------------------------------------------------------------------------
+// LeetCode 100 - Same Tree
+// https://leetcode.com/problems/same-tree/
+
+static bool IsSameTree(TreeNode p, TreeNode q)
+{
+    if(p == null && q == null)
+    {
+        return true;
+    }
+    else if( p == null || q == null)
+    {
+        return false;
+    }
+    else if ( p.val != q.val)
+    {
+        return false;
+    }
+    else
+    {
+        return IsSameTree(p.left, q.left) && IsSameTree(p.right, q.right);
+    }
+
+}
+
 
 //----------------------------------------------------------------------------------
 // LeetCode 345 - Reverse Vowels of a String
