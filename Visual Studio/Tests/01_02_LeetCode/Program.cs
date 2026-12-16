@@ -364,8 +364,6 @@ static string MergeAlternately(string word1, string word2)
 // LeetCode 88 - Merge Sorted Array
 // https://leetcode.com/problems/merge-sorted-array/
 
-// 
-
 // Answer 14 
 static void Merge(int[] nums1, int m, int[] nums2, int n)
 {
