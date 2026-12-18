@@ -472,12 +472,16 @@ static bool AynaMi(TreeNode sol, TreeNode sag)
 static  IList<IList<int>> LevelOrder(TreeNode root)
 {
     var sonuc = new List<IList<int>>();
-
+    Gez(root, 0, sonuc);
+    return sonuc;
 }
 static void Gez(TreeNode node,int seviye, IList<IList<int>> sonuc)
 {
     if (node == null) return;
-    
+    if (sonuc.Count == seviye) sonuc.Add(new List<int>());
+    sonuc[seviye].Add(node.val);
+    Gez(node.left, seviye + 1, sonuc);
+    Gez(node.right, seviye + 1, sonuc);
 }
 
 //----------------------------------------------------------------------------------
