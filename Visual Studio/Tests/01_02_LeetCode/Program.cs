@@ -465,6 +465,20 @@ static bool AynaMi(TreeNode sol, TreeNode sag)
 }
 
 
+//----------------------------------------------------------------------------------
+// LeetCode 102 - Binary Tree Level Order Traversal
+// https://leetcode.com/problems/binary-tree-level-order-traversal/
+
+static  IList<IList<int>> LevelOrder(TreeNode root)
+{
+    var sonuc = new List<IList<int>>();
+
+}
+static void Gez(TreeNode node,int seviye, IList<IList<int>> sonuc)
+{
+    if (node == null) return;
+    
+}
 
 //----------------------------------------------------------------------------------
 // LeetCode 345 - Reverse Vowels of a String
