@@ -444,6 +444,27 @@ static bool IsSameTree(TreeNode p, TreeNode q)
 
 }
 
+//----------------------------------------------------------------------------------
+// LeetCode 101 - Symmetric Tree
+// https://leetcode.com/problems/symmetric-tree/
+
+static bool IsSymmetric(TreeNode root)
+{
+    if(root == null) return true;
+    return AynaMi(root.left, root.right);
+    
+}
+static bool AynaMi(TreeNode sol, TreeNode sag)
+{
+    if (sol == null && sag == null) return true;
+    if (sol == null || sag == null) return false;
+    if (sol.val != sag.val) return false;
+
+    return AynaMi(sol.left, sag.right) && AynaMi(sol.right, sag.left);
+    
+}
+
+
 
 //----------------------------------------------------------------------------------
 // LeetCode 345 - Reverse Vowels of a String
@@ -729,7 +750,7 @@ static int NumberOfMatches(int n)
 }
 
 //----------------------------------------------------------------------------------
-// 25 Answer
+// 27 Answer
 
 
 // Classes
