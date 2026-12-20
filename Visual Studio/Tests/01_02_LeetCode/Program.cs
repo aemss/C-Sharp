@@ -485,6 +485,22 @@ static void Gez(TreeNode node,int seviye, IList<IList<int>> sonuc)
 }
 
 //----------------------------------------------------------------------------------
+// LeetCode 104 - Maximum Depth of Binary Tree
+// https://leetcode.com/problems/maximum-depth-of-binary-tree/
+
+static int MaxDepth(TreeNode root)
+{
+    if (root == null) return 0;
+    int leftDepth = MaxDepth(root.left);
+    int rightDepth = MaxDepth(root.right);
+    if(leftDepth > rightDepth)
+        return leftDepth + 1;
+    else
+        return rightDepth + 1;
+}
+
+
+//----------------------------------------------------------------------------------
 // LeetCode 345 - Reverse Vowels of a String
 // https://leetcode.com/problems/reverse-vowels-of-a-string/
 
