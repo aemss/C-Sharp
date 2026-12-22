@@ -7,6 +7,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 using System.Security.Cryptography.X509Certificates;
+using System.ComponentModel.Design.Serialization;
 
 
 //----------------------------------------------------------------------------------
@@ -506,8 +507,10 @@ static int MaxDepth(TreeNode root)
 
 static TreeNode SortedArrayToBST(int[] nums)
 {
-
+      
+   
 }
+
 
 //----------------------------------------------------------------------------------
 // LeetCode 345 - Reverse Vowels of a String
