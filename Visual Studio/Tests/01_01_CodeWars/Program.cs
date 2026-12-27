@@ -12,3 +12,21 @@ static string ToCamelCase(string str)
 
     return string.Join("", kelimeler);
 }
+
+
+// Codewars - 7 kyu - Square Every Digit
+// https://www.codewars.com/kata/546e2562b03326a88e000020
+
+// Answer 2
+static int SquareDigits(int n)
+{
+    string sonuc = "";
+    string str = n.ToString();
+    foreach (char c in str)
+    {
+        int digit = c - '0';
+        int square = digit * digit;
+        sonuc += square.ToString();
+    }
+    return int.Parse(sonuc);
+}
