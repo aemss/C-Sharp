@@ -10,7 +10,6 @@ using System.Security.Cryptography.X509Certificates;
 using System.ComponentModel.Design.Serialization;
 
 
-
 //----------------------------------------------------------------------------------
 // LeetCode 1 - Two Sum
 // https://leetcode.com/problems/two-sum/description/
@@ -506,10 +505,19 @@ static int MaxDepth(TreeNode root)
 // LeetCode 108 - Convert Sorted Array to Binary Search Tree
 // https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/
 
-static TreeNode SortedArrayToBST(int[] nums)
+
+
+//----------------------------------------------------------------------------------
+// LeetCode 111 - Minimum Depth of Binary Tree
+// https://leetcode.com/problems/minimum-depth-of-binary-tree/
+
+static int MinDepth(TreeNode root)
 {
-      
-   
+    if (root == null) return 0;
+    if (root.left == null && root.right == null) return 1;
+    if (root.left == null) return (1 + MinDepth(root.right));
+    if (root.right == null) return (1 + MinDepth(root.left));
+    return (1+ Math.Min(MinDepth(root.right),MinDepth(root.left)));
 }
 
 
