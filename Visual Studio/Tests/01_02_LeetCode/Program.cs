@@ -521,6 +521,23 @@ static int MinDepth(TreeNode root)
 
 
 //----------------------------------------------------------------------------------
+// LeetCode 112 - Path Sum
+// https://leetcode.com/problems/path-sum/description/
+
+static bool HasPathSum(TreeNode root, int targetSum)
+{
+    if (root == null) return false;
+    int kalan = targetSum - root.val;
+    if (root.left == null && root.right == null)
+    {
+        if (targetSum == root.val) return true;
+        else return false;
+    }
+    return HasPathSum(root.left,kalan) || HasPathSum(root.right,kalan);
+}
+
+
+//----------------------------------------------------------------------------------
 // LeetCode 345 - Reverse Vowels of a String
 // https://leetcode.com/problems/reverse-vowels-of-a-string/
 
@@ -803,8 +820,9 @@ static int NumberOfMatches(int n)
     return matches;
 }
 
+
 //----------------------------------------------------------------------------------
-// 27 Answer
+// 32 Answer
 
 
 // Classes
